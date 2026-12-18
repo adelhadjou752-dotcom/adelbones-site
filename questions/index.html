@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le guide des questions | Adel Bones</title>
+<meta name="description" content="Le guide gratuit des questions qui vont faire que tout le monde t'adore.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Karla:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#EFEFEA;--encre:#1C1C1C;--orange:#E4572E;--stylo:#2F5D8A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--papier);color:var(--encre);font-family:Karla,sans-serif;font-size:17px;line-height:1.5;padding:22px 20px 40px;max-width:480px;margin:0 auto}
+.top{font-family:'Caveat Brush';font-size:22px;color:var(--stylo);transform:rotate(-2deg);margin-bottom:6px}
+.photo{position:relative;margin:8px 6px 26px;transform:rotate(1.5deg);background:#fff;padding:8px 8px 34px;box-shadow:0 1px 0 #0002}
+.photo img{width:100%;display:block}
+.photo .leg{position:absolute;bottom:6px;left:12px;font-family:'Caveat Brush';font-size:20px}
+.scotch{position:absolute;top:-12px;left:40%;width:80px;height:24px;background:#e9dfa0cc;transform:rotate(-4deg)}
+.note{font-family:'Caveat Brush';color:var(--stylo);font-size:21px;line-height:1.15;margin:-4px 0 18px 40px;position:relative}
+.note svg{position:absolute;left:-38px;top:-18px}
+h1{font-weight:800;font-size:31px;line-height:1.1;letter-spacing:-.5px;margin-bottom:14px}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,#E4572E55 62%)}
+p{margin-bottom:12px}
+.dedans{font-family:'Caveat Brush';color:var(--stylo);font-size:22px;transform:rotate(-1.5deg);margin:4px 0 2px}
+.liste{list-style:none;padding:0;margin:0 0 6px}
+.liste li{position:relative;padding:7px 0 7px 34px;font-weight:700;font-size:17px;line-height:1.3}
+.liste li::before{content:"";position:absolute;left:2px;top:15px;width:22px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8'%3E%3Cpath d='M1 5 C6 2, 12 6, 21 3' stroke='%23E4572E' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+form{margin-top:22px}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 2px}
+input{width:100%;border:0;border-bottom:2px solid var(--encre);border-radius:0;background:transparent;font:inherit;padding:8px 2px;outline:none}
+input:focus{border-color:var(--orange)}
+button,.canal{display:block;text-align:center;text-decoration:none;margin-top:26px;width:100%;background:var(--orange);color:#fff;border:0;border-radius:4px;font:800 19px Karla;padding:17px;cursor:pointer}
+.mini{font-size:13px;color:#555;margin-top:10px}
+#merci{display:none}
+#merci h2{font-weight:800;font-size:30px;line-height:1.1;margin:10px 0 14px}
+</style></head><body>
+<div id="capture">
+<div class="top">guide gratuit</div>
+<div class="photo"><span class="scotch"></span><img src="miniature.jpg" alt="Miniature de la vidéo : comment poser des questions qui font que les gens t'aiment"><span class="leg">comme promis dans la vidéo</span></div>
+<h1>Le guide des questions qui va faire que <u>tout le monde t'adore</u></h1>
+<div class="dedans">dedans :</div>
+<ul class="liste">
+<li>Les questions de relance sur les 5 sujets qui font parler avec émotion</li>
+<li>Les 36 questions qui mènent à l'amour</li>
+<li>De quoi ne plus jamais être à court d'idées</li>
+</ul>
+<form id="f"><label for="prenom">Ton prénom</label><input id="prenom" name="prenom" required autocomplete="given-name" placeholder="Thomas">
+<label for="age">Ton âge</label><input id="age" name="age" type="number" min="13" max="99" required inputmode="numeric" placeholder="22">
+<label for="whatsapp">Ton WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78">
+<button type="submit">Je veux le guide</button>
+<div class="mini">En validant, tu acceptes que je t'écrive sur WhatsApp. Tu peux me dire stop quand tu veux.</div></form>
+</div>
+<div id="merci">
+<div class="top">c'est bon !</div>
+<h2>Merci <span id="p"></span>, ton guide t'attend dans mon canal WhatsApp</h2>
+<p>Clique sur le bouton, appuie sur « Suivre », et tu le trouves tout en haut du canal.</p>
+<a class="canal" href="https://whatsapp.com/channel/0029VbEP11A9Gv7Vx4k9fk3i">Rejoindre le canal</a>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var v=new URLSearchParams(location.search).get('v')||'questions';
+  var b=new URLSearchParams();
+  b.append('entry.1553926326',d.get('prenom'));
+  b.append('entry.1760543547',d.get('age'));
+  b.append('entry.815444257',d.get('whatsapp'));
+  b.append('entry.846490001',v);
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSfppvvY99BygchpTK9YnlmYU5Oy_C4Bvp7U2NY28UT8-jp_bQ/formResponse',{method:'POST',mode:'no-cors',body:b});
+  document.getElementById('p').textContent=d.get('prenom');
+  document.getElementById('capture').style.display='none';
+  document.getElementById('merci').style.display='block';
+  window.scrollTo(0,0);
+});
+</script>
+</body></html>
